@@ -14,6 +14,13 @@ const lime = ["#21262d","#14532d","#238636","#3fb950","#7ee787"];
 
 function Emblem() { return <span className={styles.emblem} aria-hidden="true"><i/><i/><i/></span>; }
 
+function ButtonArrow({direction}: {direction: "diagonal" | "right" | "down"}) {
+  const paths = {diagonal: "M4 12 12 4 M5 4h7v7", right: "M3 8h10 M9 4l4 4-4 4", down: "M8 3v10 M4 9l4 4 4-4"};
+  return <svg className={styles.buttonArrow} width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+    <path d={paths[direction]} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>;
+}
+
 function Grid({recap, revealed}:{recap:Recap; revealed:boolean}) {
   const offset = gridOffset(recap);
   const futureSlots = 53*7;
@@ -137,7 +144,7 @@ export default function RecapExperience({liveLookup}:{liveLookup:boolean}) {
             </div>
             {error && <div className={styles.error} id="lookup-error" role="alert">{error}</div>}
             <div className={styles.actions}>
-              <button className={styles.primary} type="submit" disabled={waiting}>{waiting ? "Checking GitHub…" : "Get my recap"} <span aria-hidden="true">↗</span></button>
+              <button className={styles.primary} type="submit" disabled={waiting}>{waiting ? "Checking GitHub…" : "Get my recap"} <ButtonArrow direction="diagonal"/></button>
               <button className={styles.secondary} type="button" disabled={waiting} onClick={()=>start(demo)}>Try an example</button>
             </div>
           </form> : <div className={styles.actions}>
@@ -162,7 +169,7 @@ export default function RecapExperience({liveLookup}:{liveLookup:boolean}) {
         <p className={styles.detail}>{number(stats.activeDays)} days with activity. {sampleBadge ? (recap.demo ? "Example data." : "From your public profile snapshot.") : ""}</p>
         {recap.includesAnonymousPrivateActivity && <p className={styles.caption}>{anonymousActivityNote}</p>}
         {notes?.overview && <p className={styles.statNote}>{notes.overview}</p>}
-        <div className={styles.actions}><button className={styles.primary} onClick={()=>setStep("story")}>Next: busiest month <span aria-hidden="true">→</span></button></div>
+        <div className={styles.actions}><button className={styles.primary} onClick={()=>setStep("story")}>Next: busiest month <ButtonArrow direction="right"/></button></div>
       </section>}
 
       {step==="story" && recap && <section className={styles.story} key="story">
@@ -176,13 +183,13 @@ export default function RecapExperience({liveLookup}:{liveLookup:boolean}) {
           {!recap.leaders.length ? <><p>GitHub shows no visible contributions in this date range.</p><div className={styles.actions}><button className={styles.secondary} onClick={reset}>Try another username</button></div></>
           : !revealed ? <>
             <div className={styles.actions}>{options.map(m=><button key={m} className={styles.secondary} onClick={()=>reveal(m)}>{MONTHS[m]}</button>)}
-              <button className={styles.primary} onClick={()=>reveal(null)}>{options.length ? "Show me" : "Reveal"} <span aria-hidden="true">↓</span></button>
+              <button className={styles.primary} onClick={()=>reveal(null)}>{options.length ? "Show me" : "Reveal"} <ButtonArrow direction="down"/></button>
             </div></>
           : <div className={styles.reveal}>
             <h2 ref={feedback} tabIndex={-1}>{winners}</h2>
             <p>{guess!==null && recap.leaders.includes(guess) ? "You got it. " : ""}{number(recap.months[recap.leaders[0]])} contributions{recap.leaders.length>1 ? " each." : " that month."}</p>
             {notes?.month && <p className={styles.statNote}>{notes.month}</p>}
-            <div className={styles.actions}><button className={styles.primary} onClick={()=>setStep("streak")}>Next: longest streak <span aria-hidden="true">↗</span></button></div>
+            <div className={styles.actions}><button className={styles.primary} onClick={()=>setStep("streak")}>Next: longest streak <ButtonArrow direction="diagonal"/></button></div>
           </div>}
         </div>
       </section>}
@@ -197,7 +204,7 @@ export default function RecapExperience({liveLookup}:{liveLookup:boolean}) {
         </div>
         <p className={styles.detail}>Every square marks a day you contributed.</p>
         {notes?.streak && <p className={styles.statNote}>{notes.streak}</p>}
-        <div className={styles.actions}><button className={styles.primary} onClick={()=>setStep("peak")}>Next: busiest day <span aria-hidden="true">→</span></button><button className={styles.secondary} onClick={()=>setStep("story")}>Back</button></div>
+        <div className={styles.actions}><button className={styles.primary} onClick={()=>setStep("peak")}>Next: busiest day <ButtonArrow direction="right"/></button><button className={styles.secondary} onClick={()=>setStep("story")}>Back</button></div>
       </section>}
 
       {step==="peak" && recap && stats && <section className={styles.chapter} key="peak">
@@ -212,7 +219,7 @@ export default function RecapExperience({liveLookup}:{liveLookup:boolean}) {
             </div>)}
         </div>
         {notes?.peak && <p className={styles.statNote}>{notes.peak}</p>}
-        <div className={styles.actions}><button className={styles.primary} onClick={()=>setStep("card")}>See my share card <span aria-hidden="true">↗</span></button><button className={styles.secondary} onClick={()=>setStep("streak")}>Back</button></div>
+        <div className={styles.actions}><button className={styles.primary} onClick={()=>setStep("card")}>See my share card <ButtonArrow direction="diagonal"/></button><button className={styles.secondary} onClick={()=>setStep("streak")}>Back</button></div>
       </section>}
 
       {step==="card" && recap && <section className={styles.final} key="card">

@@ -21,6 +21,7 @@ export async function GET(_request:Request,{params}:{params:Promise<{handle:stri
        <div style={{display:"flex",color:"#a8b3bf",fontSize:26,wordBreak:"break-all"}}>@{r.handle}</div>
        <div style={{display:"flex",color:"#7ee787",fontSize:126,fontWeight:700,lineHeight:1,letterSpacing:"-6px"}}>{number(r.total)}</div>
        <div style={{display:"flex",fontSize:38}}>contributions</div>
+       {r.includesAnonymousPrivateActivity && <div style={{display:"flex",fontSize:19,color:"#a8b3bf",marginTop:7}}>Public graph · includes anonymised private activity</div>}
      </div>
      <div style={{display:"flex",width:396,flexWrap:"wrap",justifyContent:"flex-start",gap:4}}>
        {cells.map(day=><div key={day.date} style={{width:14,height:14,borderRadius:2,background:green[tileLevel(day.contributionCount)]}}/>)}

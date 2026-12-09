@@ -105,10 +105,10 @@ export default function AboutPage() {
                     >
                       <strong style={{ color: COLORS.white }}>2026 preview:</strong>{" "}
                       A username is enough. The 2026 share link reloads public GitHub
-                      data without OAuth; it does not carry private data or saved AI text.
-                      GitHub may show anonymised private counts on public profiles. If
-                      GitHub flags those in the data, the preview does not create a
-                      public recap. The OAuth details below apply to the 2025 edition.
+                      graph without OAuth. Totals may include anonymised private activity
+                      that GitHub already shows publicly. The 2026 edition doesn’t access
+                      private repositories, code or commit messages, or include saved AI
+                      text in share links. The OAuth details below apply to the 2025 edition.
                       <br /><br />
                       <strong style={{ color: COLORS.white }}>
                         Zero data persistence.

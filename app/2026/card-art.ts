@@ -19,7 +19,7 @@ export function cardArt(recap: Recap, voice?: Voice) {
     return `<rect x="${x}" y="${815-height}" width="49" height="${Math.max(height,2)}" rx="3" fill="${recap.leaders.includes(i) ? "#7ee787" : "#285238"}"/>
     <text x="${x+24}" y="853" text-anchor="middle" fill="#a8b3bf" font-size="20">${name.slice(0,3)}</text>`;
   }).join("");
-  const foot=recap.demo ? "Example data" : recap.source === "public-profile-snapshot" ? "Snapshot of your public GitHub profile" : "Public contribution data from GitHub";
+  const foot=recap.demo ? "Example data" : recap.source === "public-profile-snapshot" ? "Snapshot of your public GitHub profile" : recap.includesAnonymousPrivateActivity ? "Public GitHub graph · includes anonymised private activity" : "Public contribution data from GitHub";
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
 <rect width="1080" height="1350" fill="#0d1117"/>
 <g font-family="Arial,sans-serif">

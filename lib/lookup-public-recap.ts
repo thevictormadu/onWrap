@@ -1,4 +1,4 @@
-import {buildRecap,cleanHandle,windowFor,type Day,type Recap} from "@/lib/recap2026";
+import {buildPublicGraphRecap,cleanHandle,windowFor,type Day,type Recap} from "@/lib/recap2026";
 import {validateShareDate} from "@/lib/onwrap-share";
 
 type Lookup = { recap:Recap } | { error:string; status:number };
@@ -52,11 +52,8 @@ export async function lookupPublicRecap(login: unknown, cutoff?: string): Promis
     const canonical = cleanHandle(user?.login);
     const collection = user?.contributionsCollection;
     const weeks = collection?.contributionCalendar?.weeks;
-    if (!canonical || !Number.isSafeInteger(collection?.restrictedContributionsCount) || !Array.isArray(weeks)) {
+    if (!canonical || !Number.isSafeInteger(collection?.restrictedContributionsCount) || collection.restrictedContributionsCount < 0 || !Array.isArray(weeks)) {
       return problem("GitHub returned incomplete data. Try again in a moment.", 502);
-    }
-    if (collection.restrictedContributionsCount > 0) {
-      return problem("GitHub included anonymised private activity for this profile. This preview can't separate it from the public totals, so it won't create a card.", 422);
     }
     const days: Day[] = [];
     for (const week of weeks) {
@@ -69,6 +66,6 @@ export async function lookupPublicRecap(login: unknown, cutoff?: string): Promis
       }
     }
     if (!days.some(day => day.date >= from && day.date <= through)) return problem("GitHub didn't return the requested calendar. Try again later.", 502);
-    return {recap:buildRecap(canonical,from,through,days)};
+    return {recap:buildPublicGraphRecap(canonical,from,through,days,collection.restrictedContributionsCount)};
   } catch { return problem("GitHub didn't respond in time. Try again or explore the example.",503); }
 }

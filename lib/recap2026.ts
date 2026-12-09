@@ -3,7 +3,7 @@ export const EDITION = 2026;
 const DAY = 86_400_000;
 export const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"] as const;
 export type Day = { date: string; contributionCount: number };
-export type Recap = { year: number; handle: string; from: string; through: string; total: number; days: Day[]; months: number[]; leaders: number[]; demo: boolean; source?: "public-profile-snapshot"; voice?: Voice };
+export type Recap = { year: number; handle: string; from: string; through: string; total: number; days: Day[]; months: number[]; leaders: number[]; demo: boolean; source?: "public-profile-snapshot"; includesAnonymousPrivateActivity?: boolean; voice?: Voice };
 const iso = (millis: number) => new Date(millis).toISOString().slice(0, 10);
 
 export function windowFor(now = new Date()) {
@@ -31,6 +31,16 @@ export function buildRecap(handle: string, from: string, through: string, input:
   const top = Math.max(...months);
   const leaders = top ? months.flatMap((count, index) => count === top ? [index] : []) : [];
   return { year: EDITION, handle, from, through, days, months, leaders, total: months.reduce((sum, n) => sum + n, 0), demo };
+}
+
+export const anonymousActivityNote = "Includes anonymised private activity shown on GitHub’s public contribution graph.";
+
+export function buildPublicGraphRecap(handle: string, from: string, through: string, days: Day[], restrictedCount: number): Recap {
+  return {
+    ...buildRecap(handle, from, through, days),
+    // This is a source label only; the aggregate is already represented in GitHub's calendar.
+    includesAnonymousPrivateActivity: restrictedCount > 0,
+  };
 }
 
 export function sampleRecap(): Recap {

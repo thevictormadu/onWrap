@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
-import { activityStats, cleanHandle, EDITION, gridOffset, localNoteFacts, MONTHS, number, sampleRecap, shortDate, tileLevel, voiceFacts, type Recap } from "@/lib/recap2026";
+import { activityStats, anonymousActivityNote, cleanHandle, EDITION, gridOffset, localNoteFacts, MONTHS, number, sampleRecap, shortDate, tileLevel, voiceFacts, type Recap } from "@/lib/recap2026";
 import { recapSharePath } from "@/lib/onwrap-share";
 import { localStatNotes, voiceOptions } from "@/lib/recap-voice";
 import { artUrl, makePng } from "./card-art";
@@ -143,7 +143,7 @@ export default function RecapExperience({liveLookup}:{liveLookup:boolean}) {
           </form> : <div className={styles.actions}>
             <button className={styles.primary} type="button" onClick={()=>start(demo)}>Try an example</button>
           </div>}
-          <div className={styles.caption}>{liveLookup ? "No sign-in needed. Uses your public profile." : "The example is ready. Live GitHub lookup isn’t available yet."}</div>
+          <div className={styles.caption}>{liveLookup ? "No sign-in needed. Uses your public GitHub graph, which may show anonymised private activity." : "The example is ready. Live GitHub lookup isn’t available yet."}</div>
         </div>
         <figure className={styles.coverGrid}>
           <Grid recap={demo} revealed={false}/>
@@ -160,6 +160,7 @@ export default function RecapExperience({liveLookup}:{liveLookup:boolean}) {
           <div className={styles.monthLabels} aria-hidden="true">{MONTHS.map(m=><span key={m}>{m.slice(0,3)}</span>)}</div>
         </div>
         <p className={styles.detail}>{number(stats.activeDays)} days with activity. {sampleBadge ? (recap.demo ? "Example data." : "From your public profile snapshot.") : ""}</p>
+        {recap.includesAnonymousPrivateActivity && <p className={styles.caption}>{anonymousActivityNote}</p>}
         {notes?.overview && <p className={styles.statNote}>{notes.overview}</p>}
         <div className={styles.actions}><button className={styles.primary} onClick={()=>setStep("story")}>Next: busiest month <span aria-hidden="true">→</span></button></div>
       </section>}

@@ -5,7 +5,8 @@ import type { Voice } from "@/lib/recap-voice";
 const escapeXml = (s: string) => s.replace(/[<>&"'\u0000-\u001f]/g, (c) => ({ "<":"&lt;", ">":"&gt;", "&":"&amp;", '"':"&quot;", "'":"&apos;" }[c] ?? ""));
 const ink = ["#21262d","#0e4429","#006d32","#26a641","#39d353"];
 
-export function cardArt(recap: Recap, voice?: Voice) {
+export function cardArt(recap: Recap, voice?: Voice, avatarData?: string | null) {
+  const portrait=avatarData && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(avatarData) ? avatarData : null;
   const offset=gridOffset(recap);
   const peak=recap.leaders[0];
   const stats=activityStats(recap.days);
@@ -26,7 +27,10 @@ export function cardArt(recap: Recap, voice?: Voice) {
  <text x="72" y="90" fill="#f0f6fc" font-weight="700" font-size="33">onWrap<tspan fill="#7ee787">.</tspan></text>
  <text x="1008" y="89" text-anchor="end" fill="#c1ccd7" font-size="23">${escapeXml(voice?.title ?? "GitHub year in review")}</text>
  <path d="M72 116h936M72 625h936M72 911h936M72 1188h936" stroke="#30363d" stroke-width="2"/>
- <text x="72" y="181" fill="#a8b3bf" font-size="31">@${escapeXml(recap.handle)}</text>
+ ${portrait ? `<defs><clipPath id="profile-avatar"><circle cx="99" cy="170" r="27"/></clipPath></defs>
+ <image x="72" y="143" width="54" height="54" href="${portrait}" preserveAspectRatio="xMidYMid slice" clip-path="url(#profile-avatar)"/>
+ <circle cx="99" cy="170" r="27" fill="none" stroke="#36463f" stroke-width="2"/>` : ""}
+ <text x="${portrait ? 142 : 72}" y="181" fill="#a8b3bf" font-size="31">@${escapeXml(recap.handle)}</text>
  <text x="1008" y="181" text-anchor="end" fill="#a8b3bf" font-size="24">${recap.year}</text>
  <text x="64" y="374" fill="#7ee787" font-weight="700" font-size="185" letter-spacing="-10">${number(recap.total)}</text>
  <text x="73" y="425" fill="#e6edf3" font-size="37">contributions</text>
@@ -47,15 +51,15 @@ export function cardArt(recap: Recap, voice?: Voice) {
 </g></svg>`;
 }
 
-export const artUrl = (recap: Recap, voice?: Voice) => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(cardArt(recap, voice));
+export const artUrl = (recap: Recap, voice?: Voice, avatarData?: string | null) => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(cardArt(recap, voice, avatarData));
 
-export async function makePng(recap: Recap, voice?: Voice) {
+export async function makePng(recap: Recap, voice?: Voice, avatarData?: string | null) {
   const img = new Image();
   const ready = new Promise<void>((resolve, reject) => {
     img.onload = () => resolve();
     img.onerror = () => reject(new Error("Card image failed"));
   });
-  img.src = artUrl(recap, voice);
+  img.src = artUrl(recap, voice, avatarData);
   await ready;
   const canvas = document.createElement("canvas");
   canvas.width = 1080; canvas.height = 1350;

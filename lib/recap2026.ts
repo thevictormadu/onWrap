@@ -3,7 +3,7 @@ export const EDITION = 2026;
 const DAY = 86_400_000;
 export const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"] as const;
 export type Day = { date: string; contributionCount: number };
-export type Recap = { year: number; handle: string; from: string; through: string; total: number; days: Day[]; months: number[]; leaders: number[]; demo: boolean; source?: "public-profile-snapshot"; includesAnonymousPrivateActivity?: boolean; voice?: Voice };
+export type Recap = { year: number; handle: string; from: string; through: string; total: number; days: Day[]; months: number[]; leaders: number[]; demo: boolean; avatarUrl?: string; source?: "public-profile-snapshot"; includesAnonymousPrivateActivity?: boolean; voice?: Voice };
 const iso = (millis: number) => new Date(millis).toISOString().slice(0, 10);
 
 export function windowFor(now = new Date()) {

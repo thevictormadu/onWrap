@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { activityStats, anonymousActivityNote, cleanHandle, EDITION, gridOffset, localNoteFacts, MONTHS, number, sampleRecap, shortDate, tileLevel, voiceFacts, type Recap } from "@/lib/recap2026";
+import { readAvatarData } from "@/lib/recap-avatar";
 import { recapSharePath } from "@/lib/onwrap-share";
 import { localStatNotes, voiceOptions } from "@/lib/recap-voice";
 import { artUrl, makePng } from "./card-art";
@@ -63,6 +64,19 @@ export default function RecapExperience({liveLookup}:{liveLookup:boolean}) {
   const [saving,setSaving] = useState(false);
   const [exportText,setExportText] = useState("");
   const [manualLink,setManualLink] = useState("");
+  const [portrait,setPortrait] = useState<{url:string; data:string}>();
+  const avatarUrl=recap?.demo ? undefined : recap?.avatarUrl;
+  const avatarData=avatarUrl && portrait?.url===avatarUrl ? portrait.data : null;
+  useEffect(()=>{
+    if (step!=="card" || !avatarUrl) return;
+    const controller=new AbortController();
+    const timer=window.setTimeout(()=>controller.abort(),3000);
+    void readAvatarData(avatarUrl,controller.signal).then(data=>{
+      window.clearTimeout(timer);
+      if (data && !controller.signal.aborted) setPortrait({url:avatarUrl,data});
+    });
+    return ()=>{controller.abort();window.clearTimeout(timer);};
+  },[step,avatarUrl]);
   const manualField=useRef<HTMLInputElement>(null);
   const shareDetails=useRef<HTMLDetailsElement>(null);
   const shareSummary=useRef<HTMLElement>(null);
@@ -116,7 +130,7 @@ export default function RecapExperience({liveLookup}:{liveLookup:boolean}) {
     closeShareMenu();
     setSaving(true); setExportText("");
     try {
-      const png=await makePng(recap, voice);
+      const png=await makePng(recap, voice, avatarData);
       const url=URL.createObjectURL(png);
       const link=document.createElement("a");
       link.href=url; link.download=`onwrap-${recap.handle}-${recap.year}.png`;
@@ -264,7 +278,7 @@ export default function RecapExperience({liveLookup}:{liveLookup:boolean}) {
         </div>
         {/* Fixed-format, self-contained artwork; identical to the downloaded composition. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className={styles.preview} src={artUrl(recap, voice)} alt={`onWrap ${recap.year} card for @${recap.handle}: ${number(recap.total)} visible contributions. Busiest: ${winners}.`} width={1080} height={1350}/>
+        <img className={styles.preview} src={artUrl(recap, voice, avatarData)} alt={`onWrap ${recap.year} card for @${recap.handle}: ${number(recap.total)} visible contributions. Busiest: ${winners}.`} width={1080} height={1350}/>
       </section>}
     </main>
     <footer className={styles.footer}><span>onWrap · {EDITION}</span></footer>

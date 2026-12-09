@@ -1,17 +1,7 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { publicShareOrigin } from "@/lib/onwrap-share";
 
-export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://onwrap.vercel.app";
-
-  return {
-    rules: [
-      {
-        userAgent: "*",
-        allow: "/",
-        disallow: ["/api/"],
-      },
-    ],
-    sitemap: `${baseUrl}/sitemap.xml`,
-  };
+export default function robots():MetadataRoute.Robots {
+  return { rules:{userAgent:"*",allow:"/",disallow:"/api/"},sitemap:new URL("/sitemap.xml",publicShareOrigin()).href };
 }
 

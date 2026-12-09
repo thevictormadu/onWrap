@@ -1,28 +1,25 @@
 {
-  "name": "onWrap - GitHub Year in Review",
+  "name": "onWrap – GitHub Year in Review",
   "short_name": "onWrap",
-  "description": "Generate your personalized GitHub Year in Review. View your coding stats, contributions, and share your developer journey!",
+  "description": "See your GitHub year at a glance and share the highlights.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#6366f1",
-  "orientation": "portrait-primary",
+  "background_color": "#0d1117",
+  "theme_color": "#0d1117",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/android-chrome-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ],
-  "categories": ["developer", "productivity", "utilities"],
-  "lang": "en-US",
-  "dir": "ltr"
+  "lang": "en"
 }
 

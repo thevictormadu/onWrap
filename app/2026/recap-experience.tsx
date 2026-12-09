@@ -158,7 +158,6 @@ export default function RecapExperience({liveLookup}:{liveLookup:boolean}) {
           <div className={styles.coverArt}>
             <Image src="/onwrap-hero-grid.webp" width={1730} height={909} alt="Emerald and chrome glass contribution tiles reflected on a dark surface" unoptimized fetchPriority="high"/>
           </div>
-          <figcaption>What does yours look like?</figcaption>
         </figure>
       </section>}
 

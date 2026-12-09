@@ -19,7 +19,6 @@
 .coverGrid{min-width:0;margin:0}
 .coverArt{position:relative;aspect-ratio:93/70;overflow:hidden;mask-image:radial-gradient(ellipse 76% 74% at 55% 48%,#000 50%,transparent 92%)}
 .coverArt img{position:absolute;right:0;top:-20.7%;width:186%;max-width:none;height:auto;display:block}
-.coverGrid figcaption{text-align:center;color:var(--dim);font-size:.78rem;margin-top:4px}
 .story,.chapter{max-width:700px;margin:auto;width:100%}.story h1{max-width:16ch}.chapter h1{max-width:19ch}.chart{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0 10px;margin:24px 0 15px}.grid{width:100%;display:block;overflow:visible}
 .tile{transition:fill .4s ease;animation:ink .42s ease both;animation-delay:var(--delay);transform-box:fill-box;transform-origin:center}
 @keyframes ink{from{opacity:.28;transform:scale(.75)}to{transform:none}}

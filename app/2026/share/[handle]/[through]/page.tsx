@@ -47,6 +47,6 @@ export default async function SharedRecap({params}:Props) {
        <img className={styles.preview} src={artUrl(r,voice)} alt={`@${r.handle}: ${number(r.total)} contributions in ${r.year}`} width={1080} height={1350}/>
      </article> : <section className={styles.chapter}><h1>Recap unavailable</h1><p className={styles.detail}>This public recap couldn’t be loaded. Check the link or try again later.</p><div className={styles.actions}><Link href="/2026" className={styles.primary}>Go to onWrap</Link></div></section>}
    </main>
-   <footer className={styles.footer}><span>onWrap · 2026</span><span>Not affiliated with GitHub</span></footer>
+   <footer className={styles.footer}><span>onWrap · 2026</span></footer>
  </div>;
 }

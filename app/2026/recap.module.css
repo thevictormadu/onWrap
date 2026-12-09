@@ -40,7 +40,8 @@
 .shell .statNote{overflow-wrap:anywhere}
 
 .shareDetails{min-width:96px;max-width:100%}
-.shareDetails summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;justify-content:center;min-width:96px}
+.shareDetails summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:96px}
+.shareChevron{display:block;flex:none}.shareDetails[open] .shareChevron{transform:rotate(180deg)}
 .shareDetails summary::-webkit-details-marker{display:none}
 .shareDetails summary:focus-visible,.shell .actions a:focus-visible{outline:2px solid var(--green);outline-offset:4px}
 .shareOptions{display:flex;flex-direction:column;min-width:155px;margin-top:8px;padding:4px;border:1px solid #39424e;border-radius:7px;background:#161b22}

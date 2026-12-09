@@ -222,7 +222,11 @@ export default function RecapExperience({liveLookup}:{liveLookup:boolean}) {
           {voice && <div className={styles.voiceNote}><h2>{voice.title}</h2><p>{voice.line}</p></div>}
           <div className={styles.actions}>
             <details className={styles.shareDetails}>
-              <summary className={styles.primary}>Share <span aria-hidden="true">⌄</span></summary>
+              <summary className={styles.primary}>Share
+                <svg className={styles.shareChevron} width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+                  <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </summary>
               <div className={styles.shareOptions} aria-label="Share options">
                 <button type="button" disabled={recap.demo} onClick={copyShareLink}>Copy link</button>
                 <button type="button" disabled={saving} onClick={download}>{saving ? "Making image…" : "Download image"}</button>
@@ -239,6 +243,6 @@ export default function RecapExperience({liveLookup}:{liveLookup:boolean}) {
         <img className={styles.preview} src={artUrl(recap, voice)} alt={`onWrap ${recap.year} card for @${recap.handle}: ${number(recap.total)} visible contributions. Busiest: ${winners}.`} width={1080} height={1350}/>
       </section>}
     </main>
-    <footer className={styles.footer}><span>onWrap · {EDITION}</span><span>Not affiliated with GitHub</span></footer>
+    <footer className={styles.footer}><span>onWrap · {EDITION}</span></footer>
   </div>;
 }

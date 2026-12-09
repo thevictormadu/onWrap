@@ -154,7 +154,7 @@ export default function RecapExperience({liveLookup}:{liveLookup:boolean}) {
         </div>
         <figure className={styles.coverGrid}>
           <Grid recap={demo} revealed={false}/>
-          <figcaption><span>Jan</span><span>Example contribution graph</span><span>Dec</span></figcaption>
+          <figcaption><span>Jan</span><span>Sample activity</span><span>Dec</span></figcaption>
         </figure>
       </section>}
 

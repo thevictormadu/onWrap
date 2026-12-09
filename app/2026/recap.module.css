@@ -38,9 +38,9 @@
 @media(prefers-reduced-motion:reduce){.catPupils{animation:none}}
 .thoughtBubble{position:relative;min-width:0;padding:10px 13px;border:1px solid #304a3a;border-radius:15px;background:#151e19;color:#d8e7dd;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:no-preference){
-  .thoughtBubble{background-image:linear-gradient(108deg,transparent 43%,#b5ffd51f 50%,transparent 57%);background-repeat:no-repeat;background-size:260% 100%;background-position:100% 0;animation:thoughtSweep 1.1s cubic-bezier(.22,.6,.36,1) .52s 1 both}
+  .thoughtBubble{background-image:linear-gradient(108deg,transparent 43%,#b5ffd51f 50%,transparent 57%);background-repeat:no-repeat;background-size:260% 100%;background-position:100% 0;animation:thoughtSweep 5.5s cubic-bezier(.22,.6,.36,1) .52s infinite both}
 }
-@keyframes thoughtSweep{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes thoughtSweep{0%{background-position:100% 0}20%,100%{background-position:0 0}}
 .thoughtBubble::before,.thoughtBubble::after{content:"";position:absolute;top:50%;transform:translateY(-50%);border:1px solid #496451;border-radius:50%;background:#18251c}
 .thoughtBubble::before{left:-8px;width:5px;height:5px}
 .thoughtBubble::after{left:-14px;width:3px;height:3px}

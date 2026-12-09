@@ -6,7 +6,7 @@ import { publicShareOrigin, recapSharePath } from "@/lib/onwrap-share";
 import { activityStats, anonymousActivityNote, number, shortDate, voiceFacts } from "@/lib/recap2026";
 import { voiceOptions } from "@/lib/recap-voice";
 import { artUrl } from "../../../card-art";
-import { RabbitNote } from "../../../rabbit-note";
+import { ThoughtNote } from "../../../thought-note";
 import styles from "../../../recap.module.css";
 
 export const dynamic="force-dynamic";
@@ -42,7 +42,7 @@ export default async function SharedRecap({params}:Props) {
        <h1>@{r.handle}</h1>
        <p>{number(r.total)} contributions through {shortDate(r.through)} {r.year} UTC.</p>
        {r.includesAnonymousPrivateActivity && <p className={styles.caption}>{anonymousActivityNote}</p>}
-       {voice && <RabbitNote title={voice.title} line={voice.line}/>}
+       {voice && <ThoughtNote title={voice.title} line={voice.line}/>}
        <div className={styles.actions}><Link href="/2026" className={styles.primary}>Make my recap</Link></div></div>
        {/* eslint-disable-next-line @next/next/no-img-element */}
        <img className={styles.preview} src={artUrl(r,voice)} alt={`@${r.handle}: ${number(r.total)} contributions in ${r.year}`} width={1080} height={1350}/>

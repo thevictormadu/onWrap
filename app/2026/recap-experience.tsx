@@ -6,7 +6,7 @@ import { activityStats, anonymousActivityNote, cleanHandle, EDITION, gridOffset,
 import { recapSharePath } from "@/lib/onwrap-share";
 import { localStatNotes, voiceOptions } from "@/lib/recap-voice";
 import { artUrl, makePng } from "./card-art";
-import { RabbitNote } from "./rabbit-note";
+import { ThoughtNote } from "./thought-note";
 import styles from "./recap.module.css";
 
 type Step = "home" | "overview" | "story" | "streak" | "peak" | "card";
@@ -172,7 +172,7 @@ export default function RecapExperience({liveLookup}:{liveLookup:boolean}) {
         </div>
         <p className={styles.detail}>{number(stats.activeDays)} days with activity. {sampleBadge ? (recap.demo ? "Example data." : "From your public profile snapshot.") : ""}</p>
         {recap.includesAnonymousPrivateActivity && <p className={styles.caption}>{anonymousActivityNote}</p>}
-        {notes?.overview && <RabbitNote line={notes.overview}/>}
+        {notes?.overview && <ThoughtNote line={notes.overview}/>}
         <div className={styles.actions}><button className={styles.primary} onClick={()=>setStep("story")}>Next: busiest month <ButtonArrow direction="right"/></button></div>
       </section>}
 
@@ -192,7 +192,7 @@ export default function RecapExperience({liveLookup}:{liveLookup:boolean}) {
           : <div className={styles.reveal}>
             <h2 ref={feedback} tabIndex={-1}>{winners}</h2>
             <p>{guess!==null && recap.leaders.includes(guess) ? "You got it. " : ""}{number(recap.months[recap.leaders[0]])} contributions{recap.leaders.length>1 ? " each." : " that month."}</p>
-            {notes?.month && <RabbitNote line={notes.month}/>}
+            {notes?.month && <ThoughtNote line={notes.month}/>}
             <div className={styles.actions}><button className={styles.primary} onClick={()=>setStep("streak")}>Next: longest streak <ButtonArrow direction="diagonal"/></button></div>
           </div>}
         </div>
@@ -207,7 +207,7 @@ export default function RecapExperience({liveLookup}:{liveLookup:boolean}) {
           {recap.days.filter(d=>d.date>=stats.bestStart && d.date<=stats.bestEnd).map((d,i)=><i key={d.date} style={{"--n":i,background:accent[tileLevel(d.contributionCount)]} as CSSProperties}/>)}
         </div>
         <p className={styles.detail}>The streak didn’t care how big the change was. It just wanted another square.</p>
-        {notes?.streak && <RabbitNote line={notes.streak}/>}
+        {notes?.streak && <ThoughtNote line={notes.streak}/>}
         <div className={styles.actions}><button className={styles.primary} onClick={()=>setStep("peak")}>Next: busiest day <ButtonArrow direction="right"/></button><button className={styles.secondary} onClick={()=>setStep("story")}>Back</button></div>
       </section>}
 
@@ -222,7 +222,7 @@ export default function RecapExperience({liveLookup}:{liveLookup:boolean}) {
               <span>{shortDate(d.date)}</span>
             </div>)}
         </div>
-        {notes?.peak && <RabbitNote line={notes.peak}/>}
+        {notes?.peak && <ThoughtNote line={notes.peak}/>}
         <div className={styles.actions}><button className={styles.primary} onClick={()=>setStep("card")}>See my share card <ButtonArrow direction="diagonal"/></button><button className={styles.secondary} onClick={()=>setStep("streak")}>Back</button></div>
       </section>}
 
@@ -230,7 +230,7 @@ export default function RecapExperience({liveLookup}:{liveLookup:boolean}) {
         <div>
           <div className={styles.kicker}>Share card <span>05 / 05</span></div>
           <h1 ref={title} tabIndex={-1}>Your year at a glance</h1>
-          {voice && <RabbitNote title={voice.title} line={voice.line}/>}
+          {voice && <ThoughtNote title={voice.title} line={voice.line}/>}
           <div className={styles.actions}>
             <details className={styles.shareDetails}>
               <summary className={styles.primary}>Share

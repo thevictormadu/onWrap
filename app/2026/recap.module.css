@@ -33,9 +33,14 @@
 
 .thoughtNote{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:17px;width:fit-content;max-width:min(100%,52ch);margin:16px 0 0}
 .catMark{width:38px;height:38px;display:grid;place-items:center;border:1px solid #315240;border-radius:12px;background:#18231f}
-.catPupils{animation:catGlance .9s ease-in-out .45s 1 both}
-@keyframes catGlance{0%,100%{transform:translateX(0)}25%,70%{transform:translateX(1.05px)}}
-@media(prefers-reduced-motion:reduce){.catPupils{animation:none}}
+@media(prefers-reduced-motion:no-preference){
+  .catHead{transform-origin:center;animation:catTilt 5.5s ease-in-out .25s infinite both}
+  .catEyes{transform-box:fill-box;transform-origin:center;animation:catBlink 5.5s ease-in-out .25s infinite both}
+  .catPupils{animation:catGlance 5.5s ease-in-out .25s infinite both}
+}
+@keyframes catTilt{0%,21%,100%{transform:rotate(0)}8%,15%{transform:rotate(9deg)}}
+@keyframes catBlink{0%,5%,9%,100%{transform:scaleY(1)}7%{transform:scaleY(.12)}}
+@keyframes catGlance{0%,9%,21%,100%{transform:translateX(0)}12%,17%{transform:translateX(1.35px)}}
 .thoughtBubble{position:relative;min-width:0;padding:10px 13px;border:1px solid #304a3a;border-radius:15px;background:#151e19;color:#d8e7dd;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:no-preference){
   .thoughtBubble{background-image:linear-gradient(108deg,transparent 43%,#b5ffd51f 50%,transparent 57%);background-repeat:no-repeat;background-size:260% 100%;background-position:100% 0;animation:thoughtSweep 5.5s cubic-bezier(.22,.6,.36,1) .52s infinite both}
@@ -50,12 +55,12 @@
 /* Keep chapter actions off the content even when a caption wraps. */
 .shell :is(.chapter,.story,.final) .actions{margin-top:24px;gap:12px;row-gap:12px}
 
-.shareDetails{min-width:96px;max-width:100%}
+.shareDetails{position:relative;flex:0 0 96px;max-width:100%}
 .shareDetails summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:96px}
 .shareChevron{display:block;flex:none}.shareDetails[open] .shareChevron{transform:rotate(180deg)}
 .shareDetails summary::-webkit-details-marker{display:none}
 .shareDetails summary:focus-visible,.shell .actions a:focus-visible{outline:2px solid var(--green);outline-offset:4px}
-.shareOptions{display:flex;flex-direction:column;min-width:155px;margin-top:8px;padding:4px;border:1px solid #39424e;border-radius:7px;background:#161b22}
+.shareOptions{position:absolute;z-index:2;top:calc(100% + 8px);left:0;display:flex;flex-direction:column;width:max-content;min-width:155px;max-width:200px;padding:4px;border:1px solid #39424e;border-radius:7px;background:#161b22}
 .shareOptions button{text-align:left;color:var(--ink);border:0;border-radius:4px;min-height:44px;background:transparent;padding:6px 10px}
 .shareOptions button:not(:disabled):hover{background:#21262d}.shareOptions button:disabled{cursor:not-allowed}
 .shareOptions p{font-size:.72rem;padding:6px 10px;max-width:19ch}

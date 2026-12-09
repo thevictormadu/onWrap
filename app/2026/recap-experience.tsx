@@ -64,6 +64,8 @@ export default function RecapExperience({liveLookup}:{liveLookup:boolean}) {
   const [exportText,setExportText] = useState("");
   const [manualLink,setManualLink] = useState("");
   const manualField=useRef<HTMLInputElement>(null);
+  const shareDetails=useRef<HTMLDetailsElement>(null);
+  const shareSummary=useRef<HTMLElement>(null);
   useEffect(()=>{if(manualLink){manualField.current?.focus();manualField.current?.select();}},[manualLink]);
   const title = useRef<HTMLHeadingElement>(null);
   const feedback = useRef<HTMLHeadingElement>(null);
@@ -90,8 +92,14 @@ export default function RecapExperience({liveLookup}:{liveLookup:boolean}) {
   function reset() { setRecap(null); setRevealed(false); setGuess(null); setExportText(""); setManualLink(""); setError(""); setStep("home"); }
   function reveal(which:number|null) { setGuess(which); setRevealed(true); }
 
+  function closeShareMenu() {
+    if (shareDetails.current) shareDetails.current.open=false;
+    shareSummary.current?.focus({preventScroll:true});
+  }
+
   async function copyShareLink() {
     if (!recap || recap.demo) return;
+    closeShareMenu();
     const url=new URL(recapSharePath(recap.handle,recap.through),window.location.origin).href;
     setManualLink("");setExportText("");
     try {
@@ -105,6 +113,7 @@ export default function RecapExperience({liveLookup}:{liveLookup:boolean}) {
 
   async function download() {
     if (!recap || saving) return;
+    closeShareMenu();
     setSaving(true); setExportText("");
     try {
       const png=await makePng(recap, voice);
@@ -231,8 +240,13 @@ export default function RecapExperience({liveLookup}:{liveLookup:boolean}) {
           <h1 ref={title} tabIndex={-1}>Your year at a glance</h1>
           {voice && <ThoughtNote title={voice.title} line={voice.line}/>}
           <div className={styles.actions}>
-            <details className={styles.shareDetails}>
-              <summary className={styles.primary}>Share
+            <details className={styles.shareDetails} ref={shareDetails} onKeyDown={event=>{
+              if (event.key==="Escape" && event.currentTarget.open) {
+                event.preventDefault();
+                closeShareMenu();
+              }
+            }}>
+              <summary className={styles.primary} ref={shareSummary}>Share
                 <svg className={styles.shareChevron} width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
                   <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>

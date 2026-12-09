@@ -33,6 +33,9 @@
 
 .thoughtNote{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:17px;width:fit-content;max-width:min(100%,52ch);margin:16px 0 0}
 .catMark{width:38px;height:38px;display:grid;place-items:center;border:1px solid #315240;border-radius:12px;background:#18231f}
+.catPupils{animation:catGlance .9s ease-in-out .45s 1 both}
+@keyframes catGlance{0%,100%{transform:translateX(0)}25%,70%{transform:translateX(1.05px)}}
+@media(prefers-reduced-motion:reduce){.catPupils{animation:none}}
 .thoughtBubble{position:relative;min-width:0;padding:10px 13px;border:1px solid #304a3a;border-radius:15px;background:#151e19;color:#d8e7dd;overflow-wrap:anywhere}
 .thoughtBubble::before,.thoughtBubble::after{content:"";position:absolute;top:50%;transform:translateY(-50%);border:1px solid #496451;border-radius:50%;background:#18251c}
 .thoughtBubble::before{left:-8px;width:5px;height:5px}

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { activityStats, anonymousActivityNote, cleanHandle, EDITION, gridOffset, localNoteFacts, MONTHS, number, sampleRecap, shortDate, tileLevel, voiceFacts, type Recap } from "@/lib/recap2026";
 import { recapSharePath } from "@/lib/onwrap-share";
@@ -154,8 +155,10 @@ export default function RecapExperience({liveLookup}:{liveLookup:boolean}) {
           <div className={styles.caption}>{liveLookup ? "No sign-in needed. Uses your public GitHub graph, which may show anonymised private activity." : "The example is ready. Live GitHub lookup isn’t available yet."}</div>
         </div>
         <figure className={styles.coverGrid}>
-          <Grid recap={demo} revealed={false}/>
-          <figcaption><span>Jan</span><span>What does yours look like?</span><span>Dec</span></figcaption>
+          <div className={styles.coverArt}>
+            <Image src="/onwrap-hero-grid.webp" width={1730} height={909} alt="Emerald and chrome glass contribution tiles reflected on a dark surface" unoptimized fetchPriority="high"/>
+          </div>
+          <figcaption>What does yours look like?</figcaption>
         </figure>
       </section>}
 

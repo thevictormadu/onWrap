@@ -202,7 +202,7 @@ export default function RecapExperience({liveLookup}:{liveLookup:boolean}) {
         <div className={styles.strip} role="img" aria-label={`${stats.longest} consecutive days with contributions`} style={{"--strip":Math.min(14,stats.longest)} as CSSProperties}>
           {recap.days.filter(d=>d.date>=stats.bestStart && d.date<=stats.bestEnd).map((d,i)=><i key={d.date} style={{"--n":i,background:accent[tileLevel(d.contributionCount)]} as CSSProperties}/>)}
         </div>
-        <p className={styles.detail}>Every square marks a day you contributed.</p>
+        <p className={styles.detail}>The streak didn’t care how big the change was. It just wanted another square.</p>
         {notes?.streak && <p className={styles.statNote}>{notes.streak}</p>}
         <div className={styles.actions}><button className={styles.primary} onClick={()=>setStep("peak")}>Next: busiest day <ButtonArrow direction="right"/></button><button className={styles.secondary} onClick={()=>setStep("story")}>Back</button></div>
       </section>}

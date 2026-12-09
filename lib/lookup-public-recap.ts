@@ -1,5 +1,6 @@
 import {buildPublicGraphRecap,cleanHandle,windowFor,type Day,type Recap} from "@/lib/recap2026";
 import {validateShareDate} from "@/lib/onwrap-share";
+import {getSignedOutCalendar} from "@/lib/public-github-calendar";
 
 type Lookup = { recap:Recap } | { error:string; status:number };
 function problem(error:string,status:number): Lookup { return {error,status}; }
@@ -54,6 +55,13 @@ export async function lookupPublicRecap(login: unknown, cutoff?: string): Promis
     const weeks = collection?.contributionCalendar?.weeks;
     if (!canonical || !Number.isSafeInteger(collection?.restrictedContributionsCount) || collection.restrictedContributionsCount < 0 || !Array.isArray(weeks)) {
       return problem("GitHub returned incomplete data. Try again in a moment.", 502);
+    }
+    if (collection.restrictedContributionsCount > 0) {
+      // GitHub flags anonymised activity in GraphQL without necessarily adding it to each day.
+      // Use the same signed-out graph a visitor sees rather than guessing where to add it.
+      const publicDays = await getSignedOutCalendar(canonical, from, through);
+      if (!publicDays) return problem("GitHub’s public contribution graph couldn’t be loaded. Try again in a moment.", 503);
+      return {recap:buildPublicGraphRecap(canonical,from,through,publicDays,collection.restrictedContributionsCount)};
     }
     const days: Day[] = [];
     for (const week of weeks) {

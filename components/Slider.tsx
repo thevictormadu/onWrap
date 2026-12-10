@@ -141,7 +141,7 @@ export default function Slider({
     }
 
     // Use router.replace to avoid full page reload and prevent double navigation
-    router.replace("/");
+    router.replace("/2025");
   };
 
   const goNext = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -192,7 +192,7 @@ export default function Slider({
       } else if (e.key === "Escape") {
         e.preventDefault();
         clearData();
-        router.replace("/");
+        router.replace("/2025");
       }
     };
 

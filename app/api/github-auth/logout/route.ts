@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(req: NextRequest) {
-  const url = new URL("/", req.url);
+  const url = new URL("/2025", req.url);
   const res = NextResponse.redirect(url);
 
   // Clear the GitHub access token cookie

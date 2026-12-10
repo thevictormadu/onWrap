@@ -35,7 +35,7 @@ export default async function SharedRecap({params}:Props) {
  const r="recap" in result ? result.recap : null;
  const voice=r ? voiceOptions(voiceFacts(r))[0] : undefined;
  return <div className={styles.shell}>
-   <header className={styles.header}><Link href="/2026" className={styles.brand}>onWrap<span>.</span></Link><span className={styles.edition}>GitHub year in review</span></header>
+   <header className={styles.header}><Link href="/" className={styles.brand}>onWrap<span>.</span></Link><span className={styles.edition}>GitHub year in review</span></header>
    <main className={styles.main}>
      {r ? <article className={styles.final}>
        <div><div className={styles.kicker}>Shared recap</div>
@@ -43,10 +43,10 @@ export default async function SharedRecap({params}:Props) {
        <p>{number(r.total)} contributions through {shortDate(r.through)} {r.year} UTC.</p>
        {r.includesAnonymousPrivateActivity && <p className={styles.caption}>{anonymousActivityNote}</p>}
        {voice && <ThoughtNote title={voice.title} line={voice.line}/>}
-       <div className={styles.actions}><Link href="/2026" className={styles.primary}>Make my recap</Link></div></div>
+       <div className={styles.actions}><Link href="/" className={styles.primary}>Make my recap</Link></div></div>
        {/* eslint-disable-next-line @next/next/no-img-element */}
        <img className={styles.preview} src={artUrl(r,voice)} alt={`@${r.handle}: ${number(r.total)} contributions in ${r.year}`} width={1080} height={1350}/>
-     </article> : <section className={styles.chapter}><h1>Recap unavailable</h1><p className={styles.detail}>This public recap couldn’t be loaded. Check the link or try again later.</p><div className={styles.actions}><Link href="/2026" className={styles.primary}>Go to onWrap</Link></div></section>}
+     </article> : <section className={styles.chapter}><h1>Recap unavailable</h1><p className={styles.detail}>This public recap couldn’t be loaded. Check the link or try again later.</p><div className={styles.actions}><Link href="/" className={styles.primary}>Go to onWrap</Link></div></section>}
    </main>
    <footer className={styles.footer}><span>onWrap · 2026</span></footer>
  </div>;

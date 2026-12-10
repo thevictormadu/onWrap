@@ -92,7 +92,7 @@ export async function GET(req: NextRequest) {
       login = null;
     }
 
-    const redirectUrl = new URL("/", req.url);
+    const redirectUrl = new URL("/2025", req.url);
     if (login) {
       redirectUrl.searchParams.set("autostart", "1");
       redirectUrl.searchParams.set("username", login);

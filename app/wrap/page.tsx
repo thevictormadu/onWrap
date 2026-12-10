@@ -92,7 +92,7 @@ export default function WrapPage() {
   // Redirect to home if no data
   useEffect(() => {
     if (!data) {
-      router.replace("/");
+      router.replace("/2025");
     }
   }, [data, router]);
 

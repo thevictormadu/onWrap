@@ -8,7 +8,7 @@ npm run dev
 node --experimental-strip-types --test tests/recap2026.test.mjs
 ```
 
-Open **/2026**. The existing 2025 homepage and flow are unchanged. Try an example without credentials and go from the activity grid to the busiest-month reveal and PNG. The 2026 preview has no audio or auto-advance.
+Open **/** for the 2026 recap, or **/2025** for the legacy edition. Try an example without credentials and go from the activity grid to the busiest-month reveal and PNG. The 2026 preview has no audio or auto-advance.
 
 For live lookup, configure **ONWRAP_PUBLIC_GITHUB_TOKEN** server-side in your local environment, with a dedicated public-read-only credential and no private repository access or repository write scope. Never prefix it with NEXT_PUBLIC. The preview does not read the existing OAuth token, fall back to the old credential, or ask users for access. When GitHub’s public calendar includes anonymised private activity, the recap reads the signed-out public calendar directly and labels the activity on the recap and share outputs. It never queries private repository details or adds the restricted count a second time. Do not expose this preview publicly until the public credential, rate limiting, dependency upgrade, and device checks are complete.
 
